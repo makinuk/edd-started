@@ -44,17 +44,11 @@ docker compose -f compose.yml -f compose.override.yml up -d
 
 ---
 
-## ⚙️ Ortam Değişkenleri
-
-- `POSTGRES_USER` – Varsayılan DB kullanıcısı (`hotel_user`)  
-- `POSTGRES_PASSWORD` – Varsayılan DB şifresi (`hotel_pass`)  
-- `SPRING_PROFILES_ACTIVE` – Servisler için profil (`docker`)  
-- `SPRING_KAFKA_BOOTSTRAP_SERVERS` – Kafka broker adresi (`kafka:9092`)  
-
----
 
 ## 📝 Notlar
 
 - Consul UI: [http://localhost:8500](http://localhost:8500)  
 - Kafka UI: [http://localhost:8988](http://localhost:8988)  
 - Gateway: [http://localhost:8980](http://localhost:8980)  
+
+- PostMan Collection: [postman_collection.json](postman_collection.json)  
