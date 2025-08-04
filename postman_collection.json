@@ -1,0 +1,837 @@
+{
+	"info": {
+		"_postman_id": "eae0e425-cad0-4346-9241-38e43d1ecd86",
+		"name": "EddStarter",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "30102424"
+	},
+	"item": [
+		{
+			"name": "AuthService",
+			"item": [
+				{
+					"name": "UserLogin",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Token is present in response\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.access_token).to.exist;",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"pm.collectionVariables.set(\"USER_ACCESS_TOKEN\", jsonData.access_token);",
+									"pm.collectionVariables.set(\"USER_REFRESH_TOKEN\", jsonData.refresh_token);",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\":\"user1\", // username can be user1,user2 or admin\n    \"password\":\"1234\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{GATEWAY}}/auth/login",
+							"host": [
+								"{{GATEWAY}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "AdminLogin",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Token is present in response\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.access_token).to.exist;",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"pm.collectionVariables.set(\"ADMIN_ACCESS_TOKEN\", jsonData.access_token);",
+									"pm.collectionVariables.set(\"ADMIN_REFRESH_TOKEN\", jsonData.refresh_token);",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\":\"admin\",\n    \"password\":\"1234\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{GATEWAY}}/auth/login",
+							"host": [
+								"{{GATEWAY}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "HotelService",
+			"item": [
+				{
+					"name": "Hotel",
+					"item": [
+						{
+							"name": "CreateHotel",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"const hotelPrefixes = [\"Grand\", \"Royal\", \"Sunny\", \"Luxury\", \"Ocean\", \"Mountain\", \"Urban\"];",
+											"const hotelSuffixes = [\"Resort\", \"Hotel\", \"Suites\", \"Inn\", \"Palace\"];",
+											"",
+											"function getRandomElement(arr) {",
+											"    return arr[Math.floor(Math.random() * arr.length)];",
+											"}",
+											"",
+											"const fakeHotelName = `${getRandomElement(hotelPrefixes)} ${getRandomElement(hotelSuffixes)}`;",
+											"pm.environment.set(\"fakeHotelName\", fakeHotelName);"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"pm.test(\"Hotel is present in response\", function () {",
+											"    var jsonData = pm.response.json();",
+											"    pm.expect(jsonData.access_token).to.exist;",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"pm.collectionVariables.set(\"HOTEL_ID\", jsonData.id);",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\":\"{{fakeHotelName}}\",\n    \"address\":\"{{$randomStreetAddress}}, {{$randomCity}}\",\n    \"starRating\":3\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{GATEWAY}}/hotel/",
+									"host": [
+										"{{GATEWAY}}"
+									],
+									"path": [
+										"hotel",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "GetHotel",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\":\"{{fakeHotelName}}\",\n    \"address\":\"{{$randomStreetAddress}}, {{$randomCity}}\",\n    \"starRating\":5\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{GATEWAY}}/hotel/{{HOTEL_ID}}",
+									"host": [
+										"{{GATEWAY}}"
+									],
+									"path": [
+										"hotel",
+										"{{HOTEL_ID}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "UpdateHotel",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											"const hotelPrefixes = [\"Grand\", \"Royal\", \"Sunny\", \"Luxury\", \"Ocean\", \"Mountain\", \"Urban\"];",
+											"const hotelSuffixes = [\"Resort\", \"Hotel\", \"Suites\", \"Inn\", \"Palace\"];",
+											"",
+											"function getRandomElement(arr) {",
+											"    return arr[Math.floor(Math.random() * arr.length)];",
+											"}",
+											"",
+											"const fakeHotelName = `${getRandomElement(hotelPrefixes)} ${getRandomElement(hotelSuffixes)}`;",
+											"pm.environment.set(\"fakeHotelName\", fakeHotelName);"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\":\"{{fakeHotelName}}\",\n    \"address\":\"{{$randomStreetAddress}}, {{$randomCity}}\",\n    \"starRating\":2\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{GATEWAY}}/hotel/{{HOTEL_ID}}",
+									"host": [
+										"{{GATEWAY}}"
+									],
+									"path": [
+										"hotel",
+										"{{HOTEL_ID}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "DeleteHotel",
+							"event": [
+								{
+									"listen": "prerequest",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{GATEWAY}}/hotel/{{HOTEL_ID}}",
+									"host": [
+										"{{GATEWAY}}"
+									],
+									"path": [
+										"hotel",
+										"{{HOTEL_ID}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Rooms",
+					"item": [
+						{
+							"name": "CreateRoom",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Status code is 200\", function () {",
+											"    pm.response.to.have.status(200);",
+											"});",
+											"",
+											"var jsonData = pm.response.json();",
+											"pm.collectionVariables.set(\"ROOM_ID\", jsonData.id);",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"roomNumber\": \"Room-{{$randomInt}}\",\n  \"capacity\": {{$randomInt}},\n  \"pricePerNight\": {{$randomPrice}}\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{GATEWAY}}/hotel/{{HOTEL_ID}}/rooms",
+									"host": [
+										"{{GATEWAY}}"
+									],
+									"path": [
+										"hotel",
+										"{{HOTEL_ID}}",
+										"rooms"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "UpdateRoom",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"roomNumber\": \"Room-{{$randomInt}}\",\n  \"capacity\": {{$randomInt}},\n  \"pricePerNight\": {{$randomPrice}}\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{GATEWAY}}/hotel/{{HOTEL_ID}}/rooms/{{ROOM_ID}}",
+									"host": [
+										"{{GATEWAY}}"
+									],
+									"path": [
+										"hotel",
+										"{{HOTEL_ID}}",
+										"rooms",
+										"{{ROOM_ID}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "DeleteRoom",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{GATEWAY}}/hotel/{{HOTEL_ID}}/rooms/{{ROOM_ID}}",
+									"host": [
+										"{{GATEWAY}}"
+									],
+									"path": [
+										"hotel",
+										"{{HOTEL_ID}}",
+										"rooms",
+										"{{ROOM_ID}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "GetRooms",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"roomNumber\": \"Room-{{$randomInt}}\",\n  \"capacity\": {{$randomInt}},\n  \"pricePerNight\": {{$randomPrice}}\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{GATEWAY}}/hotel/{{HOTEL_ID}}/rooms/",
+									"host": [
+										"{{GATEWAY}}"
+									],
+									"path": [
+										"hotel",
+										"{{HOTEL_ID}}",
+										"rooms",
+										""
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{ADMIN_ACCESS_TOKEN}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "ReservationService",
+			"item": [
+				{
+					"name": "CreateReservation",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Rastgele check-in tarihi (bugünden 1–30 gün sonrası)",
+									"let checkInOffset = Math.floor(Math.random() * 30) + 1;",
+									"let checkInDate = new Date();",
+									"checkInDate.setDate(checkInDate.getDate() + checkInOffset);",
+									"",
+									"// Rastgele check-out tarihi (check-in'den 1–7 gün sonrası)",
+									"let checkOutOffset = Math.floor(Math.random() * 7) + 1;",
+									"let checkOutDate = new Date(checkInDate);",
+									"checkOutDate.setDate(checkOutDate.getDate() + checkOutOffset);",
+									"",
+									"// YYYY-MM-DD formatında set et",
+									"pm.environment.set(\"checkInDate\", checkInDate.toISOString().split('T')[0]);",
+									"pm.environment.set(\"checkOutDate\", checkOutDate.toISOString().split('T')[0]);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"pm.collectionVariables.set(\"HOTEL_ID\", jsonData.id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"hotelId\": {{HOTEL_ID}},\n  \"roomId\": {{ROOM_ID}},\n  \"guestName\": \"{{$randomFullName}}\",\n  \"checkInDate\": \"{{checkInDate}}\",\n  \"checkOutDate\": \"{{checkOutDate}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{GATEWAY}}/reservation/",
+							"host": [
+								"{{GATEWAY}}"
+							],
+							"path": [
+								"reservation",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetReservation",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Rastgele check-in tarihi (bugünden 1–30 gün sonrası)",
+									"let checkInOffset = Math.floor(Math.random() * 30) + 1;",
+									"let checkInDate = new Date();",
+									"checkInDate.setDate(checkInDate.getDate() + checkInOffset);",
+									"",
+									"// Rastgele check-out tarihi (check-in'den 1–7 gün sonrası)",
+									"let checkOutOffset = Math.floor(Math.random() * 7) + 1;",
+									"let checkOutDate = new Date(checkInDate);",
+									"checkOutDate.setDate(checkOutDate.getDate() + checkOutOffset);",
+									"",
+									"// YYYY-MM-DD formatında set et",
+									"pm.environment.set(\"checkInDate\", checkInDate.toISOString().split('T')[0]);",
+									"pm.environment.set(\"checkOutDate\", checkOutDate.toISOString().split('T')[0]);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"var jsonData = pm.response.json();",
+									"pm.collectionVariables.set(\"HOTEL_ID\", jsonData.id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"hotelId\": {{HOTEL_ID}},\n  \"roomId\": {{ROOM_ID}},\n  \"guestName\": \"{{$randomFullName}}\",\n  \"checkInDate\": \"{{checkInDate}}\",\n  \"checkOutDate\": \"{{checkOutDate}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{GATEWAY}}/reservation/{{RESERVATION_ID}}",
+							"host": [
+								"{{GATEWAY}}"
+							],
+							"path": [
+								"reservation",
+								"{{RESERVATION_ID}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ReservationList",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    //\"id\":{{RESERVATION_ID}},\n    //\"hotelId\":{{HOTEL_ID}}\n    //\"roomId\": {{ROOM_ID}},\n    //\"userId\": \"USR-1\",\n    //\"guestName\":\"ali\",\n    //\"checkInDate\":\"2025-08-30\",\n    //\"checkOutDate\": \"2025-08-30\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{GATEWAY}}/reservation/filter",
+							"host": [
+								"{{GATEWAY}}"
+							],
+							"path": [
+								"reservation",
+								"filter"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "{{USER_ACCESS_TOKEN}}",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "DevArea",
+			"item": [
+				{
+					"name": "ConsulDeregister",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8900/v1/agent/service/deregister/gateway-c941c4e4a5c6952898dbc8fa5533d774",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8900",
+							"path": [
+								"v1",
+								"agent",
+								"service",
+								"deregister",
+								"gateway-c941c4e4a5c6952898dbc8fa5533d774"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "GATEWAY",
+			"value": "http://localhost:8980",
+			"type": "string"
+		},
+		{
+			"key": "ADMIN_ACCESS_TOKEN",
+			"value": ""
+		},
+		{
+			"key": "ADMIN_REFRESH_TOKEN",
+			"value": ""
+		},
+		{
+			"key": "HOTEL_ID",
+			"value": ""
+		},
+		{
+			"key": "ROOM_ID",
+			"value": ""
+		},
+		{
+			"key": "USER_ACCESS_TOKEN",
+			"value": ""
+		},
+		{
+			"key": "USER_REFRESH_TOKEN",
+			"value": ""
+		},
+		{
+			"key": "RESERVATION_ID",
+			"value": ""
+		}
+	]
+}
