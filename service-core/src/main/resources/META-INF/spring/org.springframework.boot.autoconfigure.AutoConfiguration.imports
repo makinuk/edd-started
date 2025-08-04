@@ -1,0 +1,2 @@
+com.makin.base.servicecore.config.AppProperties
+com.makin.base.servicecore.exception.GlobalExceptionHandler

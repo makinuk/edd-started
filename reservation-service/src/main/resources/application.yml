@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: "reservation-service"
+  cloud:
+    consul:
+      host: ${SPRING_CLOUD_CONSUL_HOST:localhost}
+      port: ${SPRING_CLOUD_CONSUL_PORT:8900}
+      discovery:
+        serviceName: "reservation"
+        instanceId: ${spring.application.name}-${random.value}
+        health-check-critical-timeout: 60s
+        prefer-ip-address: true
+        tags:
+          - ${spring.application.name}
+  datasource:
+    url: jdbc:postgresql://localhost:5932/reservation_db
+    username: "hotel_user"
+    password: "hotel_pass"
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  kafka:
+    bootstrap-servers: localhost:9994
+app:
+  jwt:
+    secret: "super-secret-key-change-it-please"
+    expiration: 3600000 # 1 hour in ms
+    refresh-expiration: 604800000 # 7 gün

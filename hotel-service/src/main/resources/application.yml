@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: "hotel-service"
+  cloud:
+    consul:
+      host: ${SPRING_CLOUD_CONSUL_HOST:localhost}
+      port: ${SPRING_CLOUD_CONSUL_PORT:8900}
+      discovery:
+        serviceName: "hotel"
+        instanceId: ${spring.application.name}-${random.value}
+        health-check-critical-timeout: 60s
+        prefer-ip-address: true
+        tags:
+          - ${spring.application.name}
+  datasource:
+    url: jdbc:postgresql://localhost:5932/hotel_db
+    username: "hotel_user"
+    password: "hotel_pass"
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+app:
+  jwt:
+    secret: "super-secret-key-change-it-please"
+    expiration: 3600000 # 1 hour in ms
+    refresh-expiration: 604800000 # 7 gün
